@@ -1,14 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>rust-lang/renovate"],
+  "extends": ["github>rust-lang/renovate", ":semanticCommits"],
   "minimumReleaseAge": "7 days",
   "lockFileMaintenance": {
-    "extends": ["schedule:monthly"]
+    "extends": [
+      // First day of the month, between 12:00 AM and 03:59 AM UTC.
+      "schedule:monthly"
+    ]
   },
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
-      "extends": ["schedule:monthly"]
+      "extends": [
+        // First day of the month, between 12:00 AM and 03:59 AM UTC.
+        "schedule:monthly",
+        ":semanticCommitTypeAll(ci)"
+      ]
+    },
+    {
+      "matchManagers": ["cargo"],
+      "extends": [
+        // First day of the month, between 12:00 AM and 03:59 AM UTC.
+        "schedule:monthly",
+        ":semanticCommitTypeAll(build)"
+      ]
     }
   ]
 }
